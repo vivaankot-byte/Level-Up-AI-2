@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d12"><meta name="description" content="LEVEL UP AI — your free training and progress companion.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<title>LEVEL UP AI</title>
+<style>
+:root{--bg:#090d12;--panel:#111923;--panel2:#172331;--line:#263546;--txt:#f2f6fb;--muted:#91a0b2;--lime:#b8ff4d;--cyan:#50e3c2;--red:#ff657a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3040 0,transparent 55%),var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 14px;display:flex;align-items:center;gap:12px;max-width:760px;margin:auto}
+.logo{width:48px;height:48px;border-radius:15px;box-shadow:0 0 22px #b8ff4d22}
+.brand{font-weight:950;letter-spacing:1.6px;font-size:18px}.sub{color:var(--muted);font-size:11px;letter-spacing:2px}
+main{max-width:760px;margin:auto;padding:0 14px 100px}.hero{background:linear-gradient(135deg,#172532,#101720 70%);border:1px solid var(--line);border-radius:22px;padding:20px;margin:8px 0 16px}
+.kicker{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:2px}.hero h1{font-size:30px;line-height:1.06;margin:8px 0}.hero p{color:var(--muted);margin:8px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#0b1119ee;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px 5px calc(8px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:var(--muted);padding:8px 9px;border-radius:12px;font-size:11px;min-width:0}nav button.active{background:#263545;color:var(--lime)}
+section.page{display:none}section.page.active{display:block}.section-title{font-size:20px;margin:18px 2px 10px;font-weight:850}
+.card{margin:10px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted)}.small{font-size:12px}
+button.primary,button.secondary{border:0;border-radius:13px;padding:12px 15px;font-weight:800;cursor:pointer}
+button.primary{background:var(--lime);color:#10160b}button.secondary{background:#253546;color:var(--txt);border:1px solid #3b5065}
+button:disabled{opacity:.5}input,textarea{width:100%;border-radius:12px;background:#0b121a;color:var(--txt);border:1px solid var(--line);padding:12px;font:inherit}
+textarea{min-height:78px;resize:vertical}.progress{height:9px;background:#263545;border-radius:9px;overflow:hidden;margin:9px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--cyan));width:0}
+.check{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #263545}.check input{width:18px;height:18px;accent-color:var(--lime)}
+.exercise{padding:12px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}
+#preview{width:100%;max-height:320px;object-fit:contain;border-radius:14px;background:#080c11;display:none;margin:12px 0}
+.chatlog{white-space:pre-wrap;background:#0b121a;border:1px solid var(--line);padding:14px;border-radius:14px;min-height:70px;margin:12px 0}
+footer{text-align:center;color:#647386;font-size:11px;padding:18px}
+</style></head>
+<body>
+<header><img class="logo" src="icons/icon-192.png" alt="LEVEL UP AI logo"><div><div class="brand">LEVEL UP AI</div><div class="sub">BUILD YOUR NEXT LEVEL</div></div></header>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div class="kicker">DAILY SYSTEM • FREE EDITION</div><h1>Small reps.<br>Big progress.</h1><p>Train smart, stack habits, and keep showing up.</p></div>
+<div class="stats"><div class="stat"><strong id="xp">0</strong><span>TOTAL XP</span></div><div class="stat"><strong id="streak">0</strong><span>HABITS TODAY</span></div><div class="stat"><strong id="sessions">0</strong><span>WORKOUTS</span></div></div>
+<div class="card"><div class="row"><b>Today's level-up</b><span class="small muted" id="date"></span></div><div class="progress"><i id="dailybar"></i></div><div class="small muted" id="dailytext">0 / 4 habits completed</div></div>
+<div class="card"><b>Today's focus</b><p class="muted">Build the basics: controlled reps, good technique, recovery, and consistency. No need to rush.</p><button class="primary" onclick="showPage('workout')">Start today's workout →</button></div>
+</section>
+<section id="workout" class="page">
+<div class="section-title">Beginner workout</div><p class="muted small">Easy starting point. Stop if anything hurts; rest between sets.</p>
+<div class="card">
+<div class="exercise"><b>Wall push-ups</b><div class="muted small">2 sets × 8–12 reps • Keep your body straight.</div></div>
+<div class="exercise"><b>Backpack rows</b><div class="muted small">2 sets × 8–12 reps • Use a light, secure backpack.</div></div>
+<div class="exercise"><b>Bodyweight squats</b><div class="muted small">2 sets × 8–10 reps • Smooth and controlled.</div></div>
+<div class="exercise"><b>Knee plank</b><div class="muted small">2 sets × 10–20 seconds • Stop before your form breaks.</div></div>
+<div class="exercise"><b>Grip squeezes</b><div class="muted small">1–2 sets × 10 gentle reps each hand • Don't squeeze through pain.</div></div>
+<button class="primary" onclick="completeWorkout()">Mark workout complete (+25 XP)</button>
+</div></section>
+<section id="habits" class="page">
+<div class="section-title">Daily habits</div><div class="card" id="habitlist"></div>
+<button class="secondary" onclick="resetHabits()">Reset today's checklist</button>
+</section>
+<section id="coach" class="page">
+<div class="section-title">AI coach bridge</div>
+<div class="card"><div class="kicker">NO API • NO PAYMENT • NO KEY</div><h2 style="margin:7px 0">Send a photo to ChatGPT</h2><p class="muted small">Take a photo or choose one, then share it to the ChatGPT app. ChatGPT gives the feedback. It isn't embedded inside this app, and you must choose ChatGPT in the share menu.</p>
+<label class="small muted">Choose photo</label><input id="photo" type="file" accept="image/*" capture="environment">
+<img id="preview" alt="Selected photo preview">
+<label class="small muted" for="kind">What do you want feedback on?</label><select id="kind"><option>Exercise technique and safe form</option><option>Hairstyle or outfit</option><option>Sports skill technique</option><option>Meal balance and vegetarian options</option><option>General progress photo (non-judgemental)</option></select>
+<label class="small muted" for="notes">Extra context (optional)</label><textarea id="notes" placeholder="E.g. This is my wall push-up form. What should I improve?"></textarea>
+<div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="primary" id="share" onclick="shareToChatGPT()" disabled>Share photo to ChatGPT ↗</button><button class="secondary" onclick="copyPrompt()">Copy coach prompt</button></div>
+<p class="small muted" id="sharestatus">Select a photo first. If sharing doesn't offer ChatGPT, copy the prompt and attach the photo manually in ChatGPT.</p>
+</div>
+<div class="card"><b>Coach prompt</b><div class="small muted">The prompt asks for practical, age-appropriate feedback without body shaming, dangerous training, or judging appearance harshly.</div><div class="chatlog" id="promptview">Choose a feedback type to build your prompt.</div></div>
+</section>
+<section id="progress" class="page">
+<div class="section-title">Progress log</div><div class="card"><label class="small muted">What went well today?</label><textarea id="progressnote" placeholder="One thing I improved..."></textarea><button class="primary" style="margin-top:10px" onclick="saveNote()">Save entry (+5 XP)</button></div><div class="card"><b>Recent entries</b><div id="entries" class="small muted">No entries yet.</div></div>
+</section>
+<section id="settings" class="page">
+<div class="section-title">Settings</div><div class="card"><b>Your data</b><p class="muted small">Your XP, habits and progress notes are stored on this device in your browser. Clearing browser data may erase them.</p><button class="secondary" onclick="exportData()">Export my data</button> <button class="secondary" onclick="if(confirm('Clear all LEVEL UP AI data on this device?')){localStorage.clear();location.reload()}">Reset all data</button></div>
+<div class="card"><b>Install app</b><p class="muted small">Use your browser menu → Add to Home screen / Install app.</p></div>
+</section>
+<footer>LEVEL UP AI • CONSISTENCY OVER PERFECTION</footer>
+</main>
+<nav>
+<button class="active" data-page="home" onclick="showPage('home')">⌂<br>Home</button><button data-page="workout" onclick="showPage('workout')">↗<br>Train</button><button data-page="habits" onclick="showPage('habits')">✓<br>Habits</button><button data-page="coach" onclick="showPage('coach')">✦<br>Coach</button><button data-page="progress" onclick="showPage('progress')">▥<br>Progress</button><button data-page="settings" onclick="showPage('settings')">⚙<br>More</button>
+</nav>
+<script>
+const today=()=>new Date().toISOString().slice(0,10);
+const defaults={xp:0,sessions:0,habitDate:today(),habits:[false,false,false,false],entries:[]};
+let data={...defaults,...JSON.parse(localStorage.getItem('levelup-data')||'{}')};
+if(data.habitDate!==today()){data.habitDate=today();data.habits=[false,false,false,false]}
+function save(){localStorage.setItem('levelup-data',JSON.stringify(data));render()}
+function render(){
+ document.getElementById('xp').textContent=data.xp;document.getElementById('sessions').textContent=data.sessions;
+ const done=data.habits.filter(Boolean).length;document.getElementById('streak').textContent=done;
+ document.getElementById('dailybar').style.width=(done/4*100)+'%';document.getElementById('dailytext').textContent=`${done} / 4 habits completed`;
+ document.getElementById('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+ const labels=['Drink water regularly','Move your body','Eat regular balanced meals','Get enough sleep'];
+ document.getElementById('habitlist').innerHTML=labels.map((x,i)=>`<label class="check"><input type="checkbox" ${data.habits[i]?'checked':''} onchange="toggleHabit(${i},this.checked)"><span>${x}</span></label>`).join('');
+ document.getElementById('entries').innerHTML=data.entries.length?data.entries.slice().reverse().map(e=>`<p><b>${e.date}</b><br>${escapeHtml(e.note)}</p>`).join(''):'No entries yet.';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));}
+function toggleHabit(i,v){data.habits[i]=v;if(v)data.xp+=5;save()}
+function resetHabits(){data.habits=[false,false,false,false];save()}
+function completeWorkout(){data.sessions++;data.xp+=25;save();alert('Workout logged. Nice work!')}
+function saveNote(){let n=document.getElementById('progressnote').value.trim();if(!n)return;data.entries.push({date:today(),note:n});data.xp+=5;document.getElementById('progressnote').value='';save()}
+const photo=document.getElementById('photo'),preview=document.getElementById('preview'),shareBtn=document.getElementById('share');
+photo.addEventListener('change',()=>{const f=photo.files[0];if(!f)return;preview.src=URL.createObjectURL(f);preview.style.display='block';shareBtn.disabled=false;updatePrompt()});
+['kind','notes'].forEach(id=>document.getElementById(id).addEventListener('input',updatePrompt));
+function buildPrompt(){return `You are my supportive, practical coach. Give kind, specific, age-appropriate feedback. I am a young teenager, so prioritise safety, healthy development, confidence and skill—not weight loss, extreme training, body-fat estimates, or appearance judgement.\\n\\nFeedback requested: ${document.getElementById('kind').value}.\\nExtra context: ${document.getElementById('notes').value||'None'}.\\n\\nPlease: 1) say what you can actually observe; 2) give 2–3 useful improvements; 3) explain one simple next step; 4) mention uncertainty if the photo cannot show enough. For exercise form, never diagnose injuries; advise stopping if there is pain and asking a trusted adult/qualified coach when needed.`}
+function updatePrompt(){document.getElementById('promptview').textContent=buildPrompt()}
+async function copyPrompt(){updatePrompt();try{await navigator.clipboard.writeText(buildPrompt());document.getElementById('sharestatus').textContent='Prompt copied. Open ChatGPT, attach your photo, and paste it.'}catch(e){document.getElementById('sharestatus').textContent='Copy unavailable here. You can select and copy the prompt below.'}}
+async function shareToChatGPT(){const f=photo.files[0];if(!f)return;const text=buildPrompt();try{if(navigator.share && navigator.canShare && navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'LEVEL UP AI Coach',text});document.getElementById('sharestatus').textContent='Share menu opened. Choose ChatGPT. If it is not listed, use Copy coach prompt and attach the photo manually.'}else{await navigator.clipboard.writeText(text);document.getElementById('sharestatus').textContent='Your browser cannot share image files directly. Prompt copied—open ChatGPT and attach the photo manually.'}}catch(e){if(e.name!=='AbortError')document.getElementById('sharestatus').textContent='Sharing was unavailable. Copy the prompt and attach the photo manually in ChatGPT.'}}
+function exportData(){const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='level-up-ai-data.json';a.click();URL.revokeObjectURL(a.href)}
+render();updatePrompt();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script></body></html>
